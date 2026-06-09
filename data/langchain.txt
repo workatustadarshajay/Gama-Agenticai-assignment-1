@@ -1,0 +1,11 @@
+LangChain is a framework for building applications powered by large
+language models. It offers modules for prompts, models, retrieval,
+memory, tools, and agents.
+
+In a RAG system, LangChain can manage:
+- document loaders and splitters
+- embedding models
+- vector store connectors such as Chroma
+- retrievers and tool wrappers
+
+LangChain also integrates with observability systems like LangSmith.

@@ -1,0 +1,10 @@
+AI agents are autonomous software systems that can reason over goals,
+plan actions, use tools, and iterate until they produce an outcome.
+
+In modern LLM applications, agents often use tool calling:
+- retrieval tools for knowledge lookup
+- calculators for deterministic math
+- APIs for external actions
+
+Agentic workflows are especially useful when one-shot prompting is not
+enough to solve multi-step tasks.

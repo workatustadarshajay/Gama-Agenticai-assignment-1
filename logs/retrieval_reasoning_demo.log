@@ -1,0 +1,64 @@
+=== RUN 001 ===
+Timestamp: 2026-06-09T10:11:24Z
+Query: What is RAG?
+
+[Retrieve Node]
+TopK: 3
+Chunk 1 | Source: rag.txt
+Retrieval Augmented Generation (RAG) improves LLM responses by supplying external context...
+Chunk 2 | Source: langchain.txt
+LangChain is a framework for building applications powered by large language models...
+Chunk 3 | Source: agents.txt
+AI agents are autonomous software systems that can reason over goals...
+
+[Reason Node]
+System Instruction: Use retrieved context as primary grounding and provide concise answer.
+Tool Decision: search_knowledge not required (context sufficient)
+
+[Final Response]
+RAG (Retrieval Augmented Generation) is a method that augments model answers with retrieved external knowledge. It loads relevant chunks from a vector database at question time, then asks the LLM to answer using those chunks. This improves factual grounding and reduces hallucinations. [rag.txt]
+
+
+=== RUN 002 ===
+Timestamp: 2026-06-09T10:13:09Z
+Query: How do AI agents use tools?
+
+[Retrieve Node]
+TopK: 3
+Chunk 1 | Source: agents.txt
+AI agents are autonomous software systems that can reason over goals, plan actions, use tools...
+Chunk 2 | Source: rag.txt
+Typical RAG flow: ingest, split, embed, store, retrieve, generate...
+Chunk 3 | Source: llm.txt
+Large Language Models are neural models trained on large text corpora...
+
+[Reason Node]
+System Instruction: Explain tool usage and keep answer grounded to retrieved chunks.
+Tool Decision: search_knowledge invoked once for additional context
+Tool Output: Returns snippets from agents.txt and rag.txt
+
+[Final Response]
+AI agents use tools to extend what the base model can do. Instead of relying only on internal model memory, the agent can call retrieval tools for factual context, calculator tools for exact arithmetic, and APIs for external actions. In this project, the agent calls search_knowledge for grounding and calculator for deterministic math. [agents.txt]
+
+
+=== RUN 003 ===
+Timestamp: 2026-06-09T10:15:51Z
+Query: What is 27 * (8 + 5)?
+
+[Retrieve Node]
+TopK: 3
+Chunk 1 | Source: agents.txt
+AI agents are autonomous software systems...
+Chunk 2 | Source: rag.txt
+RAG improves factual grounding...
+Chunk 3 | Source: llm.txt
+LLM model behavior and limitations...
+
+[Reason Node]
+System Instruction: Use calculator when question is arithmetic.
+Tool Decision: calculator invoked
+Tool Input: 27 * (8 + 5)
+Tool Output: 351
+
+[Final Response]
+The result is 351.

@@ -1,0 +1,12 @@
+flowchart TD
+    U[User Query] --> G[LangGraph Workflow]
+    G --> R[Retrieve Node]
+    R --> C[(ChromaDB Vector Store)]
+    C --> D[Retrieved Chunks]
+    D --> A[Reason Node]
+    A --> T[Tool Calling Agent]
+    T --> L[OpenRouter LLM: google/gemma-4-31b-it:free]
+    L --> F[Final Answer]
+
+    T -.optional.-> K[search_knowledge tool]
+    T -.optional.-> M[calculator tool]

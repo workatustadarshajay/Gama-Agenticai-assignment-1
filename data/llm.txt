@@ -1,0 +1,10 @@
+Large Language Models (LLMs) are neural models trained on large text
+corpora to predict the next token. They can follow instructions,
+summarize, explain concepts, and generate code.
+
+Model quality depends on architecture, data quality, alignment, and
+inference configuration. Even strong models can hallucinate, which is
+why retrieval and grounded generation are important.
+
+OpenRouter provides a unified API to access multiple model providers
+using OpenAI-compatible clients.

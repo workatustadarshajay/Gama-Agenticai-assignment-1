@@ -1,0 +1,13 @@
+Retrieval Augmented Generation (RAG) improves LLM responses by supplying
+external context from a knowledge base at question time.
+
+Typical RAG flow:
+1. Ingest documents.
+2. Split into chunks.
+3. Convert chunks to embeddings.
+4. Store vectors in a database.
+5. Retrieve top-k chunks for a user query.
+6. Generate a grounded response from retrieved chunks.
+
+Benefits include better factual grounding, reduced hallucination, and
+easier updates without fine-tuning the model.
